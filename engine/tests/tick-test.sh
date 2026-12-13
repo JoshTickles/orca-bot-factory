@@ -72,6 +72,11 @@ reset; table "rv|Gilfoyle|Review|fable:claude-fable,codex:gpt-x,opus:opus|high|*
 FAKE_FABLE=1 tick "2026-11-30 10:01"; check "fable out → codex" yes "$(has "$(created 1)" "--agent codex --model gpt-x")"
 reset; FAKE_FABLE=1 FAKE_CODEX=1 tick "2026-11-30 10:01"; check "both out → opus" yes "$(has "$(created 1)" "--agent claude --model opus")"
 reset; tick "2026-11-30 10:01"; check "none out → fable" yes "$(has "$(created 1)" "--agent claude --model claude-fable")"
+# OMP is a first-class station agent: an omp: selector launches --agent omp, and it also serves as a fallback when an earlier model is out of limit.
+reset; table "qa|Big Head|QA|omp:@worker,codex:gpt-x,opus:opus|high|*/15 * * * *|10|pre-yes.sh|qa|-"
+tick "2026-11-30 10:03"; check "omp first in chain → --agent omp" yes "$(has "$(created 1)" "--agent omp --model @worker")"
+reset; table "qa|Big Head|QA|codex:gpt-x,omp:@worker|high|*/15 * * * *|10|pre-yes.sh|qa|-"
+FAKE_CODEX=1 tick "2026-11-30 10:03"; check "codex out → omp fallback" yes "$(has "$(created 1)" "--agent omp --model @worker")"
 
 # K5: asleep 20:00 → 23:10, Digest 21:00 (grace 720) runs exactly once; the prompt carries "Task for this run".
 reset; table "digest|Laurie|Digest|sonnet:sonnet|low|0 21 * * *|720|-|shipper|only run digest.sh"
