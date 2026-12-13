@@ -162,7 +162,7 @@ station() { # one station: precheck → machine slot → create → lease → .s
 		l="${p%%:*}" m="${p#*:}"
 		{ [ "$p" = "${parts[${#parts[@]}-1]}" ] || ! limited "$l"; } && { chosen="$l"; break; }
 	done
-	[ "$chosen" = codex ] && agent=codex
+	case "$chosen" in codex) agent=codex ;; omp) agent=omp ;; esac
 	local prompt="Project: $P ($M, GitHub $FACTORY_REPO). Station: $sec. Follow $M/factory/RUN.md."
 	[ "$task" = - ] || prompt="$prompt Task for this run: $task."
 	prompt="$prompt Lease: $k:$NOW." # the run's own <at>: an old run's lease.sh never touches a new run's lease

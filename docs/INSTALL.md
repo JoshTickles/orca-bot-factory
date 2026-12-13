@@ -96,7 +96,7 @@ so you create them once.
 Every scheduled job is one row of `factory/stations.tsv`: which bot runs it, on which schedule, with
 which models, and which script decides whether there is work at all. The `chain` column lists models
 in order of preference: `fable:claude-fable-5-2,codex:gpt-6.2-astra,opus:opus` means Fable, then GPT
-through Codex when Fable is out of limit, then Opus. **Without Codex, remove the `codex:` entries.**
+through Codex when Fable is out of limit, then Opus. **Without Codex, remove the `codex:` entries.** An `omp:` selector runs the station on OMP (`--agent omp`); its model is an OMP role or `provider/model` selector, such as `omp:@worker`.
 A chain may be a single model.
 
 ## 6. Adapt it to your project
